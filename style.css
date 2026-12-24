@@ -1,0 +1,210 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #1d1d1f;
+}
+
+.stranica {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.krug {
+    position: absolute;
+    width: 114vw;
+    height: 114vw;
+    left: 18vw;
+    top: -69vw;
+    border-radius: 50%;
+    background: #ee8340;
+}
+
+.shapka, main { position: relative; }
+
+.shapka {
+    display: flex;
+    align-items: center;
+    gap: 9vw;
+    padding: 2.5vw 8vw;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: clamp(18px, 1.8vw, 26px);
+    color: inherit;
+    text-decoration: none;
+}
+.logo img {
+    width: clamp(60px, 6vw, 90px);
+    height: auto;
+    display: block;
+}
+
+.menu { display: flex; gap: 4.8vw; }
+.menu a {
+    font-size: clamp(13px, 1.1vw, 16px);
+    color: inherit;
+    text-decoration: none;
+}
+
+.korzina, .knopka {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    color: inherit;
+}
+.korzina svg, .knopka svg {
+    width: clamp(24px, 2vw, 30px);
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+.knopka { display: none; }
+
+main { flex: 1; display: flex; }
+
+.glav {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4vw;
+    padding: 0 8vw 1vw;
+}
+
+.tekst { max-width: 30vw; }
+h1 {
+    color: #e2691f;
+    font-weight: 400;
+    font-size: clamp(28px, 2.9vw, 46px);
+    margin-bottom: 14px;
+}
+.tekst p {
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.55;
+    margin-bottom: 30px;
+}
+.btn {
+    display: inline-block;
+    padding: .9em 3.4em;
+    border-radius: 999px;
+    background: #e2691f;
+    color: #fff;
+    font-size: clamp(13px, 1vw, 16px);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tarelki {
+    --d: min(34vw, 560px);
+    position: relative;
+    width: calc(var(--d) * 1.2);
+    aspect-ratio: 1;
+    transform: translateY(-6vh);
+}
+.tarelki::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--d);
+    height: var(--d);
+    transform: translate(-50%, -50%);
+    border: 1.5px dashed #b4521a;
+    border-radius: 50%;
+}
+.tarelki img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+.bolshaya {
+    width: calc(var(--d) * 0.46);
+    transform: translate(-50%, -50%);
+}
+.malaya {
+    width: calc(var(--d) * 0.19);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    transform: translate(-50%, -50%)
+               rotate(calc(var(--i) * 36deg))
+               translateY(calc(var(--d) / -2))
+               rotate(calc(var(--i) * -36deg));
+}
+
+@media (max-width: 1023px) {
+    .krug { width: 138vw; height: 138vw; left: 31vw; top: -74vw; }
+
+    .shapka { padding: 5vw 8vw; }
+    .korzina { display: none; }
+    .knopka { display: block; }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 16px 8vw 24px;
+        background: #fff;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+    }
+    .menu a { font-size: 17px; }
+    .menu.otkryt { display: flex; }
+
+    .glav {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-content: start;
+        align-items: start;
+        gap: 6vw;
+        padding: 0 8vw 8vw;
+    }
+
+    .tarelki {
+        order: 1;
+        --d: 66vw;
+        justify-self: center;
+        transform: none;
+    }
+
+    .tekst {
+        order: 2;
+        display: block;
+        max-width: none;
+    }
+    h1 { font-size: max(28px, 4vw); margin-bottom: 10px; }
+    .tekst p { font-size: max(14px, 1.8vw); max-width: none; margin-bottom: 20px; }
+    .btn { font-size: 15px; }
+}
+
+@media (max-width: 599px) {
+    .krug { width: 173vw; height: 173vw; left: 67vw; top: -87vw; }
+
+    .shapka { padding: 8vw 5vw; }
+    .menu { padding: 16px 5vw 24px; }
+
+    .glav {
+        gap: 6vw;
+        padding: 6vw 9vw 48px;
+    }
+
+    .tarelki { width: 60vw; }
+    .tarelki::before, .malaya { display: none; }
+    .bolshaya { width: 100%; }
+
+    h1 { font-size: 9vw; margin-bottom: 12px; }
+    .tekst p { font-size: 15px; margin-bottom: 24px; }
+}
